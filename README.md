@@ -1,87 +1,69 @@
-# Commute-Sense(Solution)
-# AI-Driven Dynamic Public Transportation Scheduler
+# Commute Sense
 
-Efficiently managing public transportation in urban areas is a significant challenge, especially with fluctuating commuter demand, traffic variations, and unexpected events. This project aims to develop an AI-driven platform that autonomously schedules and dispatches public transport vehicles, ensuring dynamic adaptability and optimized efficiency.
+Helps a city bus service plan its day. It predicts demand, shows buses on a live map and sends alerts to drivers.
 
-## Problem Statement
+## What it does
 
-As urban populations grow, managing public transportation to meet dynamic demand becomes more complex. Traditional scheduling systems often struggle to adapt to real-time fluctuations in commuter demand, traffic conditions, or unscheduled events like concerts, sports matches, and road closures. This can result in:
+- **Demand forecast:** an LSTM model estimates how many people will travel.
+- **Live map:** shows buses, stops and routes as they change.
+- **Schedule simulation:** steps through a timetable and decides whether another bus is needed.
+- **Driver alerts:** sends an SMS when a driver's route overlaps with another.
+- **Passenger count:** counts people in camera footage with YOLO.
+- **Planning tools:** manages buses, drivers, routes, stops and schedules.
+- **Ask a question:** answers questions about transport documents.
 
-- Overcrowded buses or trains.
-- Under-utilized vehicles.
-- Longer commute times and delays.
+## Built with
 
-These inefficiencies impact both commuters and transportation authorities, necessitating an intelligent, adaptive system for real-time scheduling and routing.
+| Part | Tools |
+|---|---|
+| Admin dashboard | React, Vite, Tailwind CSS |
+| Main server | TypeScript, Express, Socket.IO, MongoDB |
+| AI services | Python, Flask, TensorFlow, YOLO, LangChain, Google Gemini |
+| Alerts | Twilio |
 
-# Proposed Solution: 
-## Compute Sense
+## Run it locally
 
- Compute Sense is a cutting-edge AI-driven solution designed to provide intelligent insights and enhance the efficiency of systems through real-time data processing and machine learning algorithms. The platform integrates computer vision, natural language processing (NLP), and predictive analytics to automate complex tasks, streamline workflows, and improve decision-making across various industries.
+You need Node.js, Python and a MongoDB database.
 
+```bash
+# Admin dashboard
+cd admin
+npm install
+npm run dev
+```
 
-## Features
+```bash
+# Main server
+cd server
+npm install
+npm start
+```
 
-- **Real-time Data Processing**: Ingest and analyze live data streams from various sources, providing actionable insights on the go.
-- **Machine Learning Integration**: Leverages ML models for predictive analytics, anomaly detection, and optimization of business processes.
-- **Computer Vision**: Utilize computer vision models for object detection, recognition, and classification, applicable in sectors such as security, retail, and manufacturing.
-- **Natural Language Processing**: Provides advanced text analysis capabilities, including sentiment analysis, topic modeling, and text summarization.
-- **Scalable**: Built to handle large datasets and can scale to meet enterprise-level requirements.
+```bash
+# AI service, on http://localhost:5000
+pip install -r requirements.txt
+cd backend
+python app.py
+```
 
+Use your own keys. The main server reads `MONGO_URI`, `JWT_KEY`, `JWT_EXPIRATION`, `PORT` and the `CLOUDINARY_*` settings.
 
-## Technologies Used
+## Find your way around
 
-- **Python**: Primary programming language for backend services.
-- **TensorFlow**: Framework for developing and deploying machine learning models.
-- **OpenCV**: For implementing computer vision functionalities.
-- **Flask**: Web frameworks used for building API services.
-- **Docker**: Containerization for easy deployment and scalability.
-- **MongoDB**: Database solutions for storing structured data.
+| Path | What's there |
+|---|---|
+| `admin/` | The dashboard for planners |
+| `server/` | Accounts, buses, drivers, routes and live tracking |
+| `backend/schedule.py` | Simulates a day of buses |
+| `backend/notification.py` | Sends SMS alerts |
+| `backend/ml_train.py` | Trains the demand model |
+| `backend/personcount.py` | Counts passengers |
+| `backend/app.py` | Answers questions from documents |
 
+## Status
 
-## Installation
+A prototype. The schedule simulation uses a sample timetable and random passenger numbers, not data from a live service.
 
-1. **Clone the repository:**
+## Credits
 
-   ```bash
-   git clone https://github.com/Daniel-Das-k/Commute-Sense
-   cd computesense
-   ```
-
-2. **Create a Virtual Environment:**
-   ```bash
-   python3 -m venv EduSage
-   source EduSage/bin/activate   # On Windows: `env\Scripts\activate`
-   ```
-
-3. **Install Dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Set Up Environment Variables:**
-   Create a `.env` file in the root directory with the necessary API keys and configuration settings.
-
-5. **front-end Application:**
-   ```bash
-   cd admin
-   npm i 
-   npm run dev
-   ```
-
-6. **Back-end Application:**
-    ```bash
-   cd backend
-   python app.py
-   ```
-
-7. **Access the Application:**
-   Open your browser and navigate to `http://127.0.0.1:5000/`.
-
-
-## Impact of the Solution
-**The AI-driven solution will**:
-
-- Improve passenger experience with reduced wait times.
-- Optimize resource usage, cutting operational costs.
-- Reduce environmental impact through efficient routing.
-- Support sustainable urban mobility by making public transport more reliable.
+Built for a problem statement from [Tech Society](https://github.com/sectechsociety/machine-learning-problem-statement-2) by [Daniel Das K](https://github.com/Daniel-Das-k), [Ronick2005](https://github.com/Ronick2005) and [SanjayRagavendar](https://github.com/SanjayRagavendar). See [`LICENSE`](LICENSE) for the terms.
